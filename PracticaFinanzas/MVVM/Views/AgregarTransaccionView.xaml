@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PracticaFinanzas.MVVM.Views.AgregarTransaccionView"
+             Title="AgregarTransaccionView">
+    <VerticalStackLayout>
+        <Border BackgroundColor="Purple" Padding="20,20,20,50">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0,0,20,20" />
+            </Border.StrokeShape>
+            <VerticalStackLayout>
+                <Label Text="Añadir Transacción" FontSize="Large" TextColor="White" />
+            </VerticalStackLayout>
+        </Border>
+        <VerticalStackLayout>
+            <Border Padding="10" BackgroundColor="White">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="5" />
+                </Border.StrokeShape>
+                <VerticalStackLayout>
+                    <Label Text="Transacción" TextColor="Gray" />
+                    <Entry Placeholder="Por ejemplo: bizum fruta" />
+
+                    <Label Text="Transacción" TextColor="Gray" />
+                    <Entry Placeholder="Por ejemplo: bizum fruta" />
+
+                    <Label Text="Transacción" TextColor="Gray" />
+                    <Entry Placeholder="Por ejemplo: bizum fruta" />
+
+                    <HorizontalStackLayout>
+                        <CheckBox />
+                        <Label Text="¿Es ingreso?" TextColor="Gray" />
+                    </HorizontalStackLayout>
+
+                    <Grid RowDefinitions="*,*" ColumnDefinitions="*">
+                        <Button Text="Guardar" Grid.Row="0" Grid.Column="0" TextColor="White" />
+                        <Button Text="Cancelar" Grid.Row="1" Grid.Column="0" TextColor="White" BackgroundColor="DarkRed" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </VerticalStackLayout>
+</ContentPage>

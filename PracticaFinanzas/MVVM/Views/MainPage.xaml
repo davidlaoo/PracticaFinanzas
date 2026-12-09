@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="PracticaFinanzas.Converters"
+             x:Class="PracticaFinanzas.MVVM.Views.MainPage"
+             Title="MainPage">
+    <VerticalStackLayout Margin="10">
+        <Border BackgroundColor="Purple" Padding="20,20,20,50">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0,0,20,20" />
+            </Border.StrokeShape>
+            <VerticalStackLayout>
+                <Label Text="Hola," TextColor="White" />
+                <Label Text="Usuario" FontSize="Large" TextColor="White" />
+            </VerticalStackLayout>
+        </Border>
+        <Border Padding="10" BackgroundColor="White">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="5" />
+            </Border.StrokeShape>
+            <VerticalStackLayout>
+                <Label Text="Saldo Total" TextColor="Gray" />
+                <Label Text="5,00 €" TextColor="Black" FontSize="Large" FontAttributes="Bold" />
+                <Grid ColumnDefinitions="*,*" RowDefinitions="*,*">
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="0">
+                        <Label Text="Ingresos" TextColor="Gray" />
+                        <Label Text="20,00 €" TextColor="Black" FontSize="Medium" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="1">
+                        <Label Text="Gastos" TextColor="Gray" />
+                        <Label Text="15,00 €" TextColor="Black" FontSize="Medium" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                    <Button Grid.Row="1" Grid.Column="1" Text="+" CornerRadius="100" Clicked="Button_Clicked" BackgroundColor="Purple" TextColor="White" FontAttributes="Bold" FontSize="Medium" WidthRequest="53" />
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+        <Label Text="Transacciones" Margin="0,25,0,0" TextColor="Gray" />
+
+        <CollectionView ItemsSource="{Binding Transacciones}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid RowDefinitions="*" ColumnDefinitions="*,*">
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="0">
+                            <Label Text="{Binding Nombre}" TextColor="Black" />
+                            <Label Text="{Binding Fecha}" TextColor="Black" />
+                        </VerticalStackLayout>
+                        <Label Text="{Binding Cantidad}" TextColor="Black" FontSize="Medium" Grid.Row="0" Grid.Column="1" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>
