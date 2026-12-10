@@ -19,13 +19,13 @@
                 </Border.StrokeShape>
                 <VerticalStackLayout>
                     <Label Text="Transacción" TextColor="Gray" />
-                    <Entry Placeholder="Por ejemplo: bizum fruta" />
+                    <Entry Text="{Binding TransaccionActual.Nombre}" />
 
-                    <Label Text="Transacción" TextColor="Gray" />
-                    <Entry Placeholder="Por ejemplo: bizum fruta" />
+                    <Label Text="Cantidad" TextColor="Gray" />
+                    <Entry Placeholder="0" Text="{Binding TransaccionActual.Cantidad}" />
 
-                    <Label Text="Transacción" TextColor="Gray" />
-                    <Entry Placeholder="Por ejemplo: bizum fruta" />
+                    <Label Text="Fecha de Transacción" TextColor="Gray" />
+                    <DatePicker Date="{Binding TransaccionActual.Fecha}" />
 
                     <HorizontalStackLayout>
                         <CheckBox />
@@ -33,8 +33,8 @@
                     </HorizontalStackLayout>
 
                     <Grid RowDefinitions="*,*" ColumnDefinitions="*">
-                        <Button Text="Guardar" Grid.Row="0" Grid.Column="0" TextColor="White" />
-                        <Button Text="Cancelar" Grid.Row="1" Grid.Column="0" TextColor="White" BackgroundColor="DarkRed" />
+                        <Button Text="Guardar" Grid.Row="0" Grid.Column="0" TextColor="White" Clicked="Button_Clicked" />
+                        <Button Text="Cancelar" Grid.Row="1" Grid.Column="0" TextColor="White" BackgroundColor="DarkRed" Clicked="Button_Clicked_1" />
                     </Grid>
                 </VerticalStackLayout>
             </Border>

@@ -52,28 +52,28 @@ namespace PracticaFinanzas.Data
         /// </summary>
         public void InitializeDatabase()
         {
-            Database.EnsureDeleted(); // solo reseteo
+            Database.EnsureDeleted(); // solo debug
             Database.EnsureCreated();
 
-            // Only seed if the table has no records yet
-            if (!Transacciones.Any())
-            {
-                // Optional: Use a fixed seed so it generates the exact same fake data every time
-                Randomizer.Seed = new Random(12345);
+            //// Only seed if the table has no records yet
+            //if (!Transacciones.Any())
+            //{
+            //    // Optional: Use a fixed seed so it generates the exact same fake data every time
+            //    Randomizer.Seed = new Random(12345);
 
-                // Configure Bogus with Spanish ("es") locale
-                var transaccionFaker = new Faker<TransaccionModel>("es")
-                    .RuleFor(t => t.Nombre, f => f.Commerce.ProductName())
-                    .RuleFor(t => t.Cantidad, f => f.Random.Float(-20, 10))
-                    .RuleFor(t => t.EsIngreso, f => f.Random.Bool())
-                    .RuleFor(t => t.Fecha, f => f.Date.Recent(30));
+            //    // Configure Bogus with Spanish ("es") locale
+            //    var transaccionFaker = new Faker<TransaccionModel>("es")
+            //        .RuleFor(t => t.Nombre, f => f.Commerce.ProductName())
+            //        .RuleFor(t => t.Cantidad, f => f.Random.Float(-5, 5))
+            //        .RuleFor(t => t.EsIngreso, f => f.Random.Bool())
+            //        .RuleFor(t => t.Fecha, f => f.Date.Soon(1));
 
-                // Generate 15 fake transactions
-                var datosFalsos = transaccionFaker.Generate(2);
+            //    // Generate 15 fake transactions
+            //    var datosFalsos = transaccionFaker.Generate(2);
 
-                Transacciones.AddRange(datosFalsos);
-                SaveChanges();
-            }
+            //    Transacciones.AddRange(datosFalsos);
+            //    SaveChanges();
+            //}
         }
     }
 }

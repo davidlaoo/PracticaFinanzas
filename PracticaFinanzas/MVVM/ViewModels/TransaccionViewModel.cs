@@ -1,9 +1,9 @@
 ﻿using PracticaFinanzas.MVVM.Models;
 using PracticaFinanzas.Repositories;
 using PropertyChanged;
-using SQLITEDemo.Abstractions;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Text;
 
 namespace PracticaFinanzas.MVVM.ViewModels
@@ -13,7 +13,11 @@ namespace PracticaFinanzas.MVVM.ViewModels
     {
         private readonly TransaccionRepository _transaccionRepository;
         public List<TransaccionModel> Transacciones { get; set; }
-        public TransaccionModel TransaccionActual { get; set; }
+        public TransaccionModel TransaccionActual { get; set; } = new TransaccionModel();
+
+        public float Ingresos => Transacciones.Where(t => t.Cantidad > 0).Sum(t => t.Cantidad);
+        public float Gastos => Transacciones.Where(t => t.Cantidad < 0).Sum(t => t.Cantidad);
+        public float SaldoFinal => Ingresos + Gastos;
 
         public TransaccionViewModel(
             TransaccionRepository transaccionRepository)

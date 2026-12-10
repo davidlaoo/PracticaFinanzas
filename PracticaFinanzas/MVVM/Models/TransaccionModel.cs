@@ -23,5 +23,15 @@ namespace PracticaFinanzas.MVVM.Models
         public DateTime Fecha { get; set; }
         [Column("es_ingreso")]
         public bool EsIngreso { get; set; }
+
+        public TransaccionModel() { }
+
+        public TransaccionModel(String nombre, float cantidad, DateTime fecha, bool esIngreso)
+        {
+            Nombre = nombre;
+            Cantidad = cantidad;
+            Fecha = fecha;
+            EsIngreso = esIngreso;
+        }
     }
 }

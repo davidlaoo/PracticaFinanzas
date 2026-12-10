@@ -1,17 +1,26 @@
 using PracticaFinanzas.MVVM.ViewModels;
+using PracticaFinanzas.Repositories;
 
 namespace PracticaFinanzas.MVVM.Views;
 
 public partial class MainPage : ContentPage
 {
-	public MainPage(TransaccionViewModel vm)
+    TransaccionViewModel vm;
+
+	public MainPage(TransaccionViewModel viewmodel)
 	{
 		InitializeComponent();
-		BindingContext = vm;
+        vm = viewmodel;
+        BindingContext = vm;
 	}
 
     private void Button_Clicked(object sender, EventArgs e)
     {
-		Navigation.PushAsync(new AgregarTransaccionView());
+		Navigation.PushAsync(new AgregarTransaccionView(vm));
+    }
+
+    private void CollectionView_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        Navigation.PushAsync(new AgregarTransaccionView(vm));
     }
 }
