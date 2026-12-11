@@ -1,4 +1,5 @@
-﻿using System;
+﻿using PracticaFinanzas.MVVM.Models;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
@@ -9,8 +10,8 @@ namespace PracticaFinanzas.Converters
     {
         public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
-            var entrada = (float)value;
-            Color color = entrada > 0 ? Colors.Green : Colors.Red;
+            var entrada = value as TransaccionModel;
+            Color color = entrada.EsIngreso ? Colors.Green : Colors.Red;
 
             return color;
         }

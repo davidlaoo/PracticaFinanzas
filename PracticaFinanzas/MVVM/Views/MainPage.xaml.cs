@@ -21,6 +21,7 @@ public partial class MainPage : ContentPage
 
     private void CollectionView_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        Navigation.PushAsync(new AgregarTransaccionView(vm));
+        if (vm.TransaccionActual.Nombre != null)
+            Navigation.PushAsync(new AgregarTransaccionView(vm));
     }
 }

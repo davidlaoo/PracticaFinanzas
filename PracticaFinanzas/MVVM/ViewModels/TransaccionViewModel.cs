@@ -15,9 +15,9 @@ namespace PracticaFinanzas.MVVM.ViewModels
         public List<TransaccionModel> Transacciones { get; set; }
         public TransaccionModel TransaccionActual { get; set; } = new TransaccionModel();
 
-        public float Ingresos => Transacciones.Where(t => t.Cantidad > 0).Sum(t => t.Cantidad);
-        public float Gastos => Transacciones.Where(t => t.Cantidad < 0).Sum(t => t.Cantidad);
-        public float SaldoFinal => Ingresos + Gastos;
+        public float Ingresos => Transacciones.Where(t => t.EsIngreso).Sum(t => t.Cantidad);
+        public float Gastos => Transacciones.Where(t => t.EsIngreso == false).Sum(t => t.Cantidad);
+        public float SaldoFinal => Ingresos - Gastos;
 
         public TransaccionViewModel(
             TransaccionRepository transaccionRepository)
@@ -27,6 +27,12 @@ namespace PracticaFinanzas.MVVM.ViewModels
             var transacciones = _transaccionRepository.GetItems();
             Refresh();
 
+        }
+
+        public async Task GuardarAsync()
+        {
+            await _transaccionRepository.SaveItemAsync(TransaccionActual);
+            await RefreshAsync();
         }
 
         private void Refresh()

@@ -14,20 +14,37 @@ public partial class AgregarTransaccionView : ContentPage
         BindingContext = vm;
 	}
 
-    private void Button_Clicked(object sender, EventArgs e)
+    private async void Button_Clicked(object sender, EventArgs e)
     {
-        // guardar
         if (vm.TransaccionActual != null)
-            vm.Transacciones.Add(new TransaccionModel(vm.TransaccionActual.Nombre, vm.TransaccionActual.Cantidad, vm.TransaccionActual.Fecha, vm.TransaccionActual.EsIngreso));
-            Navigation.PopAsync();
+        {
+            var nueva = new TransaccionModel(
+                vm.TransaccionActual.Nombre,
+                vm.TransaccionActual.Cantidad,
+                vm.TransaccionActual.Fecha,
+                vm.TransaccionActual.EsIngreso);
+
+            vm.Transacciones.Add(nueva);
+            vm.Transacciones = vm.Transacciones.ToList();
+            await vm.GuardarAsync();
+        } else
+        {
+            DisplayAlert("Error","No se ha seleccionado nada. Como lo has hecho?","No se, dejame");
+        }
+
+        await Navigation.PopAsync();
     }
 
-    private void Button_Clicked_1(object sender, EventArgs e)
+    private async void Button_Clicked_1(object sender, EventArgs e)
     {
         // borrar
         if (vm.TransaccionActual != null)
+        {
             vm.Transacciones.Remove(vm.TransaccionActual);
+            vm.Transacciones = vm.Transacciones.ToList();
+            await vm.GuardarAsync();
+        }
 
-        Navigation.PopAsync();
+        await Navigation.PopAsync();
     }
 }

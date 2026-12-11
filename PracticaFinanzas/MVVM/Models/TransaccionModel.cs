@@ -24,6 +24,8 @@ namespace PracticaFinanzas.MVVM.Models
         [Column("es_ingreso")]
         public bool EsIngreso { get; set; }
 
+        public TransaccionModel Self => this;
+
         public TransaccionModel() { }
 
         public TransaccionModel(String nombre, float cantidad, DateTime fecha, bool esIngreso)

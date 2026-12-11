@@ -52,7 +52,7 @@ namespace PracticaFinanzas.Data
         /// </summary>
         public void InitializeDatabase()
         {
-            Database.EnsureDeleted(); // solo debug
+            //Database.EnsureDeleted(); // solo debug
             Database.EnsureCreated();
 
             //// Only seed if the table has no records yet

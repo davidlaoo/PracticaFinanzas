@@ -28,7 +28,7 @@
                     <DatePicker Date="{Binding TransaccionActual.Fecha}" />
 
                     <HorizontalStackLayout>
-                        <CheckBox />
+                        <CheckBox IsChecked="{Binding TransaccionActual.EsIngreso}" />
                         <Label Text="¿Es ingreso?" TextColor="Gray" />
                     </HorizontalStackLayout>
 

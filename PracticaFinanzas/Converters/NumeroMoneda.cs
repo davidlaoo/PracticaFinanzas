@@ -1,4 +1,5 @@
-﻿using System;
+﻿using PracticaFinanzas.MVVM.Models;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
@@ -9,11 +10,11 @@ namespace PracticaFinanzas.Converters
     {
         public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
-            var entrada = (float)value;
-            var signo = entrada > 0 ? "+ " : "- ";
-            signo = entrada == 0 ? "" : signo; // caso cero
+            var entrada = value as TransaccionModel;
+            var signo = entrada.EsIngreso ? "+ " : "- ";
+            signo = entrada.Cantidad == 0 ? "" : signo; // caso cero
 
-            return $"{signo}{Math.Abs(Math.Round(entrada, 2))}€";
+            return $"{signo}{Math.Abs(Math.Round(entrada.Cantidad, 2)):F2}€";
         }
 
         public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)

@@ -10,7 +10,7 @@ namespace PracticaFinanzas.Converters
         public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
             var entrada = (float)value;
-            return $"{Math.Abs(Math.Round(entrada, 2))}€";
+            return $"{Math.Abs(Math.Round(entrada, 2)):F2}€";
         }
 
         public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
