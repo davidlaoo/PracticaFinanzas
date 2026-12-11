@@ -35,6 +35,12 @@ namespace PracticaFinanzas.MVVM.ViewModels
             await RefreshAsync();
         }
 
+        public async Task DeleteItemAsync(TransaccionModel item)
+        {
+            await _transaccionRepository.DeleteItemAsync(item);
+            await RefreshAsync();
+        }
+
         private void Refresh()
         {
             Transacciones = _transaccionRepository.GetItemsWithChildren();

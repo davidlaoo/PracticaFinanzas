@@ -12,8 +12,10 @@ namespace PracticaFinanzas.MVVM.Models
     [Table("Transacciones")]
     public class TransaccionModel : TableData
     {
+        [Column("identifier")]
+        public int Identificador { get; set; }
+
         [Column("nombre")]
-        [Required(ErrorMessage = "La transacción debe de tener un nombre")]
         public String Nombre { get; set; }
 
         [Column("cantidad")]

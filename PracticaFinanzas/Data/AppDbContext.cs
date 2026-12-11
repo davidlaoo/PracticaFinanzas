@@ -34,13 +34,12 @@ namespace PracticaFinanzas.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            // Configuración de Customer
             modelBuilder.Entity<TransaccionModel>(entity =>
             {
                 entity.ToTable("Transacciones");
                 entity.HasKey(c => c.Id);
-
-                entity.Property(c => c.Nombre).IsRequired();
+                entity.Property(c => c.Identificador);
+                entity.Property(c => c.Nombre);
                 entity.Property(c => c.Cantidad);
                 entity.Property(c => c.Fecha);
                 entity.Property(c => c.EsIngreso);
@@ -52,28 +51,8 @@ namespace PracticaFinanzas.Data
         /// </summary>
         public void InitializeDatabase()
         {
-            //Database.EnsureDeleted(); // solo debug
+            //Database.EnsureDeleted(); // solo debug para resetear programaticamente el archivo sqlite
             Database.EnsureCreated();
-
-            //// Only seed if the table has no records yet
-            //if (!Transacciones.Any())
-            //{
-            //    // Optional: Use a fixed seed so it generates the exact same fake data every time
-            //    Randomizer.Seed = new Random(12345);
-
-            //    // Configure Bogus with Spanish ("es") locale
-            //    var transaccionFaker = new Faker<TransaccionModel>("es")
-            //        .RuleFor(t => t.Nombre, f => f.Commerce.ProductName())
-            //        .RuleFor(t => t.Cantidad, f => f.Random.Float(-5, 5))
-            //        .RuleFor(t => t.EsIngreso, f => f.Random.Bool())
-            //        .RuleFor(t => t.Fecha, f => f.Date.Soon(1));
-
-            //    // Generate 15 fake transactions
-            //    var datosFalsos = transaccionFaker.Generate(2);
-
-            //    Transacciones.AddRange(datosFalsos);
-            //    SaveChanges();
-            //}
         }
     }
 }

@@ -18,18 +18,32 @@ public partial class AgregarTransaccionView : ContentPage
     {
         if (vm.TransaccionActual != null)
         {
-            var nueva = new TransaccionModel(
-                vm.TransaccionActual.Nombre,
-                vm.TransaccionActual.Cantidad,
-                vm.TransaccionActual.Fecha,
-                vm.TransaccionActual.EsIngreso);
+            if (vm.Transacciones.Contains(vm.TransaccionActual))
+            {
+                // actualizar
+                TransaccionModel transaccion = vm.Transacciones.First(t => t.Identificador == vm.TransaccionActual.Identificador);
+                transaccion.Nombre = vm.TransaccionActual.Nombre;
+                transaccion.Cantidad = vm.TransaccionActual.Cantidad;
+                transaccion.Fecha = vm.TransaccionActual.Fecha;
+                transaccion.EsIngreso = vm.TransaccionActual.EsIngreso;
+            } else
+            {
+                // agregar
+                var nueva = new TransaccionModel(
+                    vm.TransaccionActual.Nombre,
+                    vm.TransaccionActual.Cantidad,
+                    vm.TransaccionActual.Fecha,
+                    vm.TransaccionActual.EsIngreso);
 
-            vm.Transacciones.Add(nueva);
-            vm.Transacciones = vm.Transacciones.ToList();
+                nueva.Identificador = vm.Transacciones.Count + 1;
+
+                vm.Transacciones.Add(nueva);
+            }
+
             await vm.GuardarAsync();
         } else
         {
-            DisplayAlert("Error","No se ha seleccionado nada. Como lo has hecho?","No se, dejame");
+            await DisplayAlertAsync("Error","No se ha seleccionado nada. Como lo has hecho?","No se, dejame");
         }
 
         await Navigation.PopAsync();
@@ -40,9 +54,15 @@ public partial class AgregarTransaccionView : ContentPage
         // borrar
         if (vm.TransaccionActual != null)
         {
-            vm.Transacciones.Remove(vm.TransaccionActual);
-            vm.Transacciones = vm.Transacciones.ToList();
-            await vm.GuardarAsync();
+            TransaccionModel encontrada = vm.Transacciones.FirstOrDefault(t => t.Identificador == vm.TransaccionActual.Identificador, null);
+
+            if (encontrada != null) {
+                vm.Transacciones.Remove(encontrada);
+                await vm.DeleteItemAsync(vm.TransaccionActual);
+            } else
+            {
+                await DisplayAlertAsync("Error", "No puedes borrar un dato que no has creado", "Vale");
+            }
         }
 
         await Navigation.PopAsync();
